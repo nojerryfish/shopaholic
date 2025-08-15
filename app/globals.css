@@ -11,3 +11,520 @@ body {
 body {
   line-height: 1.5;
 }
+
+/* ---------- Design Tokens (CSS Variables) ---------- */
+/* Using CSS variables lets us theme components with a single dark mode class on <html>. */
+@layer base {
+  :root {
+    /* Surfaces */
+    --bg: theme(colors.white);
+    --bg-muted: theme(colors.slate.50);
+    --bg-subtle: theme(colors.slate.100);
+    --bg-inset: theme(colors.slate.200 / 0.35);
+    /* Content */
+    --text: theme(colors.slate.800);
+    --text-muted: theme(colors.slate.600);
+    --text-inverted: theme(colors.white);
+    /* Borders */
+    --border: theme(colors.slate.300);
+    --border-strong: theme(colors.slate.400);
+    /* Accent / Brand */
+    --accent: theme(colors.brand.600);
+    --accent-emphasis: theme(colors.brand.700);
+    --accent-muted: theme(colors.brand.50);
+    --accent-foreground: theme(colors.white);
+    /* Danger / Destructive (optional future) */
+    --danger: theme(colors.red.600);
+    --danger-foreground: theme(colors.white);
+    /* Misc */
+    --focus-ring: theme(colors.brand.500 / 0.55);
+    --radius-sm: 0.25rem;
+    --radius: 0.5rem;
+    --radius-lg: 0.75rem;
+    --shadow-color: 218 23% 14%; /* HSL space fraction for shadow */
+  }
+
+  .dark {
+    --bg: theme(colors.slate.900);
+    --bg-muted: theme(colors.slate.800 / 0.75);
+    --bg-subtle: theme(colors.slate.800);
+    --bg-inset: theme(colors.slate.700 / 0.55);
+    --text: theme(colors.slate.100);
+    --text-muted: theme(colors.slate.400);
+    --text-inverted: theme(colors.slate.900);
+    --border: theme(colors.slate.700);
+    --border-strong: theme(colors.slate.500);
+    --accent: theme(colors.brand.500);
+    --accent-emphasis: theme(colors.brand.600);
+    --accent-muted: theme(colors.brand.700 / 0.15);
+    --accent-foreground: theme(colors.white);
+    --danger: theme(colors.red.500);
+    --danger-foreground: theme(colors.white);
+    --focus-ring: theme(colors.brand.400 / 0.6);
+    --shadow-color: 210 40% 2%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Base typography */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--text);
+    letter-spacing: -0.015em;
+  }
+  h1 {
+    font-size: clamp(2.25rem, 5vw, 3rem);
+  }
+  h2 {
+    font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+  }
+  h3 {
+    font-size: 1.5rem;
+  }
+  h4 {
+    font-size: 1.25rem;
+  }
+  h5 {
+    font-size: 1.125rem;
+  }
+  h6 {
+    font-size: 1rem;
+  }
+
+  p {
+    margin-top: 0;
+    margin-bottom: 1em;
+    color: var(--text);
+  }
+  p.small {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+  strong {
+    font-weight: 600;
+  }
+  code {
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.875em;
+    padding: 0.15rem 0.35rem;
+    background: var(--bg-inset);
+    border-radius: var(--radius-sm);
+  }
+  pre code {
+    padding: 0;
+    background: transparent;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
+    transition:
+      color 0.2s,
+      text-decoration-color 0.2s;
+  }
+  a:hover,
+  a:focus-visible {
+    color: var(--accent-emphasis);
+    text-decoration-color: var(--accent-emphasis);
+  }
+  a:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Remove default focus outlines (we re-add with focus-visible) */
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---------- Component Classes ---------- */
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center gap-2 font-medium rounded-md px-4 py-2 text-sm leading-none transition-colors duration-200 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed;
+    background-color: var(--bg-subtle);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn:hover:not(:disabled) {
+    background-color: var(--bg-muted);
+  }
+  .btn:active:not(:disabled) {
+    background-color: var(--bg-inset);
+  }
+  .btn-primary {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+    border-color: var(--accent);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-emphasis);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .btn-outline:hover:not(:disabled) {
+    background: var(--accent-muted);
+  }
+  .btn-ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--text);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--bg-subtle);
+  }
+  .btn-danger {
+    background: var(--danger);
+    color: var(--danger-foreground);
+    border-color: var(--danger);
+  }
+  .btn-danger:hover:not(:disabled) {
+    filter: brightness(0.95);
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+
+  /* Inputs (text, email, password, select, textarea) */
+  .input {
+    @apply w-full rounded-md text-sm px-3 py-2 border outline-none transition bg-white dark:bg-slate-900 placeholder:opacity-60;
+    background-color: var(--bg-subtle);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .input:focus-visible {
+    box-shadow: 0 0 0 2px var(--focus-ring);
+    border-color: var(--accent);
+  }
+  .input:disabled {
+    @apply opacity-60 cursor-not-allowed;
+  }
+  .input-error {
+    border-color: var(--danger);
+  }
+  .input-error:focus-visible {
+    box-shadow: 0 0 0 2px var(--danger);
+  }
+
+  /* Card */
+  .card {
+    background-color: var(--bg-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    position: relative;
+    box-shadow:
+      0 1px 2px -1px hsl(var(--shadow-color) / 0.2),
+      0 1px 3px hsl(var(--shadow-color) / 0.15);
+    transition:
+      background-color 0.25s,
+      border-color 0.25s,
+      box-shadow 0.25s;
+  }
+  .card:hover {
+    box-shadow:
+      0 2px 6px -1px hsl(var(--shadow-color) / 0.3),
+      0 4px 12px -2px hsl(var(--shadow-color) / 0.25);
+  }
+  .card-header {
+    margin-bottom: 0.75rem;
+  }
+  .card-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+  }
+  .card-subtitle {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+  .card-content {
+    font-size: 0.9375rem;
+    color: var(--text);
+  }
+  .card-footer {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  /* Utility link style if semantic element not enough */
+  .link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
+    font-weight: 500;
+  }
+  .link:hover,
+  .link:focus-visible {
+    color: var(--accent-emphasis);
+    text-decoration-color: var(--accent-emphasis);
+  }
+
+  /* Muted text */
+  .text-muted {
+    color: var(--text-muted);
+  }
+
+  /* Heading utility classes (optional) */
+  .heading-1 {
+    @apply font-semibold tracking-tight;
+    font-size: clamp(2.25rem, 5vw, 3rem);
+  }
+  .heading-2 {
+    @apply font-semibold tracking-tight;
+    font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+  }
+  .heading-3 {
+    @apply font-semibold tracking-tight text-2xl;
+  }
+  .heading-4 {
+    @apply font-semibold tracking-tight text-xl;
+  }
+  .heading-5 {
+    @apply font-semibold tracking-tight text-lg;
+  }
+  .heading-6 {
+    @apply font-semibold tracking-tight text-base;
+  }
+
+  /* Display / Hero scale */
+  .heading-display-1 {
+    @apply font-bold tracking-tight; /* heavier weight for hero */
+    font-size: clamp(2.75rem, 6.5vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .heading-display-2 {
+    @apply font-semibold tracking-tight;
+    font-size: clamp(2.25rem, 5.5vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  /* Tone variants */
+  .heading-muted {
+    color: var(--text-muted);
+  }
+  .heading-accent {
+    color: var(--accent);
+  }
+  .heading-gradient {
+    background: linear-gradient(
+      90deg,
+      var(--accent) 0%,
+      var(--accent-emphasis) 60%,
+      var(--text) 100%
+    );
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  /* Paragraph utility */
+  .paragraph {
+    @apply leading-relaxed;
+    color: var(--text);
+  }
+  .paragraph-muted {
+    color: var(--text-muted);
+  }
+
+  /* Additional form control primitives */
+  .textarea {
+    @apply w-full rounded-md text-sm px-3 py-2 border outline-none transition resize-y min-h-[6rem] placeholder:opacity-60;
+    background-color: var(--bg-subtle);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .textarea:focus-visible {
+    box-shadow: 0 0 0 2px var(--focus-ring);
+    border-color: var(--accent);
+  }
+  .textarea:disabled {
+    @apply opacity-60 cursor-not-allowed;
+  }
+  .textarea-error {
+    border-color: var(--danger);
+  }
+  .textarea-error:focus-visible {
+    box-shadow: 0 0 0 2px var(--danger);
+  }
+
+  .select {
+    @apply w-full rounded-md text-sm px-3 py-2 border outline-none transition bg-transparent pr-8 appearance-none placeholder:opacity-60 relative;
+    background-color: var(--bg-subtle);
+    color: var(--text);
+    border-color: var(--border);
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--text) 50%),
+      linear-gradient(135deg, var(--text) 50%, transparent 50%);
+    background-position:
+      calc(100% - 18px) calc(50% - 3px),
+      calc(100% - 13px) calc(50% - 3px);
+    background-size:
+      5px 5px,
+      5px 5px;
+    background-repeat: no-repeat;
+  }
+  .select:focus-visible {
+    box-shadow: 0 0 0 2px var(--focus-ring);
+    border-color: var(--accent);
+  }
+  .select:disabled {
+    @apply opacity-60 cursor-not-allowed;
+  }
+
+  /* Checkbox */
+  .checkbox {
+    @apply h-4 w-4 inline-flex items-center justify-center align-middle rounded border cursor-pointer shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    background-color: var(--bg-subtle);
+    border-color: var(--border);
+    position: relative;
+  }
+  .checkbox:hover:not(:disabled) {
+    background-color: var(--bg-muted);
+  }
+  .checkbox:active:not(:disabled) {
+    background-color: var(--bg-inset);
+  }
+  .checkbox:checked {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+  .checkbox:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.4rem;
+    height: 0.65rem;
+    border: 2px solid var(--accent-foreground);
+    border-top: 0;
+    border-left: 0;
+    transform: translate(-50%, -60%) rotate(45deg);
+  }
+  .checkbox[data-indeterminate='true'] {
+    background-color: var(--accent);
+    border-color: var(--accent);
+  }
+  .checkbox[data-indeterminate='true']::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.65rem;
+    height: 2px;
+    background: var(--accent-foreground);
+    transform: translate(-50%, -50%);
+  }
+  .checkbox:disabled {
+    @apply opacity-60 cursor-not-allowed;
+  }
+
+  /* Radio */
+  .radio {
+    @apply h-4 w-4 inline-flex items-center justify-center rounded-full border cursor-pointer shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    background-color: var(--bg-subtle);
+    border-color: var(--border);
+    position: relative;
+  }
+  .radio:hover:not(:disabled) {
+    background-color: var(--bg-muted);
+  }
+  .radio:checked {
+    background-color: var(--accent);
+    border-color: var(--accent);
+  }
+  .radio:checked::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .radio:checked::after {
+    background: radial-gradient(
+      circle at 50% 50%,
+      var(--accent-foreground) 0,
+      var(--accent-foreground) 40%,
+      transparent 45%
+    );
+  }
+  .radio:disabled {
+    @apply opacity-60 cursor-not-allowed;
+  }
+
+  /* Form helpers */
+  .form-field {
+    @apply flex flex-col gap-1;
+  }
+  .form-label {
+    @apply text-sm font-medium;
+    color: var(--text);
+  }
+  .form-label-disabled {
+    color: var(--text-muted);
+  }
+  .form-description {
+    @apply text-xs;
+    color: var(--text-muted);
+  }
+  .form-error {
+    @apply text-xs;
+    color: #dc2626; /* Tailwind red-600 hex value */
+  }
+}
+
+/* ---------- Form element resets/enhancements ---------- */
+@layer base {
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+  button {
+    font: inherit;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+}

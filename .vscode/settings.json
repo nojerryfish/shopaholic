@@ -1,0 +1,13 @@
+{
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "Follow the conventional commit message format. Use emojis to indicate the type of change, such as 🐛 for bug fixes, ✨ for new features, 🎨 for any changes or additions to CSS files, 📝 for documentation updates. Use multiple emojis for changes to different things. Ensure the message is concise and descriptive and always includes a list of key changes.",
+      "examples": [
+        "✨ feat: add UI components and styles",
+        "🐛 - Resolve issue with user authentication",
+        "📝 - Update API documentation",
+        "🎨 - Improve button styles and responsiveness"
+      ]
+    }
+  ]
+}
