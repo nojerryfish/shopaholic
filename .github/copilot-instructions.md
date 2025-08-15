@@ -23,11 +23,11 @@ Follow common file and folder conventions:
 
 Create the following routes under `app/`:
 
-- `/blog` — Blog overview or posts
-- `/contact` — Contact form with Zod validation
-- `/resume` — A download link or embedded PDF resume
-- `/about` — About me section
 - `/components` — Reusable UI components
+- `/blog` — Blog overview or posts
+- `/resume` — A download link or embedded PDF resume
+- `/contact` — Contact form with Zod validation
+- `/about` — About me section
 
 Use a shared layout with Header/Footer in `app/layout.tsx`.
 

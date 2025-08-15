@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 
 export const Header = () => {
   const pathname = usePathname();
-  // Order: Home, Components (UI reference), Blog, About, Resume, Contact
+  // Order: Home, Components (UI reference), Blog, Resume, Contact, About
   const links: Array<{ href: string; label: string }> = [
     { href: '/', label: 'Home' },
     { href: '/components', label: 'Components' },
