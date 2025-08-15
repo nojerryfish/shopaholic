@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-rubik), ui-sans-serif, system-ui, Arial, sans-serif;
+}
+body {
+  line-height: 1.5;
+}
