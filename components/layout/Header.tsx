@@ -10,7 +10,7 @@ export const Header = () => {
           href="/"
           className="flex items-center font-semibold text-lg tracking-tight text-slate-900 dark:text-slate-100"
         >
-          <span>Shopaholic</span>
+          <span className="text-uppercase">Shopaholic</span>
         </Link>
         <nav aria-label="Global" className="flex items-center gap-2">
           <ThemeToggle />

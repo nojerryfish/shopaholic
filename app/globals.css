@@ -528,3 +528,11 @@ body {
     color: var(--accent-foreground);
   }
 }
+
+/* ---------- Custom Utilities ---------- */
+@layer utilities {
+  /* Reusable uppercase text utility (wrapper around Tailwind's uppercase) */
+  .text-uppercase {
+    text-transform: uppercase;
+  }
+}
